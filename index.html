@@ -307,6 +307,8 @@ const $ = (s) => document.querySelector(s);
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html !== undefined) n.innerHTML = html; return n; };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const LETTERS = ['a', 'b', 'c'];
+const optText = (o) => (o && typeof o === 'object') ? String(o.t != null ? o.t : (o.text != null ? o.text : '')) : String(o == null ? '' : o);
+const whyText = (w) => Array.isArray(w) ? w.join(' ') : String(w == null ? '' : w);
 
 const app = $('#app');
 
@@ -447,7 +449,7 @@ function examRun() {
             const b = el('button', 'opt' + (given === LETTERS[i] ? ' on' : ''));
             b.type = 'button';
             b.appendChild(el('span', 'opt-key', LETTERS[i]));
-            b.appendChild(el('span', '', esc(opt)));
+            b.appendChild(el('span', '', esc(optText(opt))));
             b.onclick = () => { ex.answers[q.n] = LETTERS[i]; render(); };
             mc.appendChild(b);
         });
@@ -538,7 +540,7 @@ function qCard(q, given, withResult) {
     if (q.type === 'MCQ' && q.opts) {
         const ul = el('ul', 'opts-static');
         q.opts.forEach((opt, i) => {
-            const li = el('li', '', esc(LETTERS[i] + ') ' + opt));
+            const li = el('li', '', esc(LETTERS[i] + ') ' + optText(opt)));
             if (withResult && LETTERS[i] === q.answer) li.className = 'opt-right';
             else if (withResult && LETTERS[i] === given) li.className = 'opt-wrong';
             ul.appendChild(li);
@@ -567,7 +569,7 @@ function renderBank() {
             const btn = el('button', 'btn small', 'Show the answer'); btn.type = 'button';
             const rev = el('div', 'reveal');
             rev.appendChild(el('p', 'answer-line', q.type === 'TF' ? 'The statement is <strong>' + (q.answer ? 'true' : 'false') + '</strong>.' : 'The answer is <strong>(' + q.answer + ')</strong>.'));
-            rev.appendChild(el('p', 'why', esc(q.why)));
+            rev.appendChild(el('p', 'why', esc(whyText(q.why))));
             btn.onclick = () => { btn.replaceWith(rev); };
             card.appendChild(btn);
             list.appendChild(card);
@@ -677,7 +679,7 @@ function renderDoctor() {
             const head = card.querySelector('.q-head');
             head.appendChild(el('span', 'badge bad', 'Printing defect'));
         }
-        card.appendChild(el('p', 'why', esc(q.why)));
+        card.appendChild(el('p', 'why', esc(whyText(q.why))));
         list.appendChild(card);
     });
     w.appendChild(list);

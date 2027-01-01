@@ -305,7 +305,7 @@ footer { max-width: 880px; margin: 0 auto; padding: 0 14px; font-size: 11.5px; c
 <body>
 <header class="top">
   <h1>Zoology by TITO</h1>
-  <p>11101 · final Saturday · made for Taher</p>
+  <p>11101 · final Sunday 3 Jan · 9–11 · made for Taher</p>
 </header>
 <nav class="top" id="nav">
   <a href="#/" data-r="/">Start</a>
@@ -367,10 +367,10 @@ function renderHome() {
     const wrap = el('div');
     wrap.appendChild(el('p', 'lead', 'Your Zoology 11101, built only from your own material: the nine lectures and the ten sections. Nothing from another course, nothing from another site, and nothing guessed.'));
     const hub = el('div', 'hub');
-    [['📝', 'Exam simulation', '120 new questions · two hours · answers at the end', '#/exam', '#7c4dff', '#4a2fbf'],
+    [['📝', 'Exam simulation', D.mock.length + ' new questions · two hours · answers at the end', '#/exam', '#7c4dff', '#4a2fbf'],
      ['📚', 'Question bank', D.bank.length + ' answered questions from the 2021/2022 paper', '#/bank', '#00b8a9', '#0a7f78'],
-     ['🗂️', 'Flashcards', '109 cards, lecture by lecture', '#/cards', '#ff8a3d', '#c25a1d'],
-     ['📊', 'Comparison tables', '7 tables, the phyla and the classes', '#/tables', '#4d7cff', '#2a4bbf'],
+     ['🗂️', 'Flashcards', D.cards.length + ' cards, lecture by lecture', '#/cards', '#ff8a3d', '#c25a1d'],
+     ['📊', 'Comparison tables', D.tables.length + ' tables, the phyla and the classes', '#/tables', '#4d7cff', '#2a4bbf'],
      ['📄', 'Summary', 'One page per lecture, with the page', '#/summary', '#ff8fb1', '#c25a7d'],
      ['❓', 'For the doctor', D.doctor.length + ' questions your material does not settle', '#/doctor', '#ffd166', '#c99a2e']].forEach(([ico, name, desc, href, a, b]) => {
         const c = el('a', 'hubcard');
@@ -389,7 +389,7 @@ function renderHome() {
     ['Sit the two hours once, all 120, without the notes. The timer is real.',
      'Read the wrong ones with their page, and open that page in the lecture.',
      'Then take the bank lecture by lecture — L1 to L9 — until nothing surprises you.',
-     'Leave the doctor list for him; do not spend the night on the 29.'].forEach((t) => steps.appendChild(el('li', '', esc(t))));
+     'Leave the doctor list for him; do not spend the night on the ' + D.doctor.length + '.'].forEach((t) => steps.appendChild(el('li', '', esc(t))));
     app.appendChild(group('How to use it tonight', steps));
 }
 
